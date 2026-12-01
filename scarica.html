@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scarica Burraco Segnapunti</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Burraco Segnapunti: l'app gratuita per segnare i punti a burraco, per Android e iPhone.">
+<!--
+  Il link unico dell'app. Guarda il telefono di chi apre la pagina e lo manda
+  alla scheda giusta: App Store per iPhone e iPad, Play Store per Android.
+  Da un computer mostra i due pulsanti.
+
+  Il link porta con sé da dove arriva, e la pagina lo passa allo store:
+    scarica.html?s=<sorgente>&m=<mezzo>&c=<campagna>
+  per esempio scarica.html?s=quaderno-amazon&m=qr
+  (c si può omettere: vale «lancio», come nei link tracciati di Google).
+
+  - Google riceve s, m e c come utm_source, utm_medium e utm_campaign.
+  - Apple riceve «s-m» come nome della campagna (ct, al massimo 30 caratteri)
+    insieme al numero dello sviluppatore (pt) letto in App Store Connect
+    il 1° dicembre 2026.
+-->
+<style>
+  :root {
+    --sfondo: #F5F1E8; --carta: #FFFFFF; --testo: #1A1A17; --tenue: #6B6B60;
+    --bordo: #E2DCCB; --verde: #0B6B3A; --oro: #C9A227;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --sfondo: #12140F; --carta: #1C1F18; --testo: #F0EDE3; --tenue: #9E9C90; --bordo: #2C3026; --verde: #2E9E63; --oro: #D9B84A; }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 3rem 1.25rem 4rem; background: var(--sfondo); color: var(--testo);
+    font: 16px/1.65 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  main { max-width: 32rem; margin: 0 auto; }
+  .occhiello { color: var(--oro); font-size: .85rem; font-weight: 700; letter-spacing: .18em; margin: 0 0 .25rem; }
+  h1 { font-size: 2rem; line-height: 1.15; margin: 0 0 .5rem; }
+  p { margin: 0 0 1rem; }
+  .tenue { color: var(--tenue); }
+  .pulsanti { display: flex; flex-wrap: wrap; gap: .6rem; margin: 1.5rem 0; }
+  .scarica {
+    display: inline-block; padding: .7rem 1.3rem; background: var(--verde); color: #FFFFFF;
+    font-weight: 700; text-decoration: none; border-radius: .5rem; white-space: nowrap;
+  }
+  a { color: var(--verde); }
+</style>
+</head>
+<body>
+<main>
+  <p class="occhiello">SEGNAPUNTI</p>
+  <h1>Burraco Segnapunti</h1>
+  <p class="tenue" id="avviso">L'app gratuita per segnare i punti a burraco. Scegli il tuo telefono:</p>
+  <div class="pulsanti">
+    <a class="scarica" id="android" href="https://play.google.com/store/apps/details?id=com.paolocardoni.burraco">Scarica per Android</a>
+    <a class="scarica" id="iphone" href="https://apps.apple.com/it/app/id6838921995">Scarica per iPhone</a>
+  </div>
+  <p class="tenue"><a href="./">Il sito dell'app</a></p>
+</main>
+<script>
+(function () {
+  var ID_GOOGLE = 'com.paolocardoni.burraco';
+  var ID_APPLE = '6838921995';
+  var PT_APPLE = '129754726';
+
+  // Solo lettere minuscole, cifre e trattini: il resto si scarta.
+  function pulito(v) { return (v || '').toLowerCase().replace(/[^a-z0-9-]/g, '').slice(0, 30); }
+  var q = new URLSearchParams(location.search);
+  var s = pulito(q.get('s')), m = pulito(q.get('m')), c = pulito(q.get('c')) || 'lancio';
+
+  var google = 'https://play.google.com/store/apps/details?id=' + ID_GOOGLE;
+  var apple = 'https://apps.apple.com/it/app/id' + ID_APPLE;
+  if (s) {
+    var ref = 'utm_source=' + s + (m ? '&utm_medium=' + m : '') + '&utm_campaign=' + c;
+    google += '&referrer=' + encodeURIComponent(ref);
+    var ct = (m ? s + '-' + m : s).slice(0, 30);
+    apple = 'https://apps.apple.com/app/apple-store/id' + ID_APPLE + '?pt=' + PT_APPLE + '&ct=' + ct + '&mt=8';
+  }
+  document.getElementById('android').href = google;
+  document.getElementById('iphone').href = apple;
+
+  var ua = navigator.userAgent || '';
+  // L'iPad recente si presenta come un Mac: lo si riconosce dallo schermo a sfioramento.
+  var apple_ = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+  var android = /Android/.test(ua);
+  if (apple_ || android) {
+    document.getElementById('avviso').textContent = 'Un momento: ti porto alla pagina dell’app. Se non succede niente, tocca il pulsante qui sotto.';
+    location.replace(apple_ ? apple : google);
+  }
+})();
+</script>
+</body>
+</html>
