@@ -4,16 +4,31 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Burraco Segnapunti</title>
-<meta name="description" content="Segnapunti per il burraco: un'app gratuita per Android e iPhone che conta i punti delle partite, e un segnapunti da stampare. Senza pubblicità, senza registrazione, funziona senza internet.">
+<meta name="description" content="Segnapunti per il burraco: un'app gratuita per Android e iPhone che conta i punti delle partite, più un segnapunti da stampare. Senza pubblicità, senza registrazione, funziona senza internet.">
+<link rel="icon" type="image/png" href="icona-app.png">
+<link rel="apple-touch-icon" href="icona-app.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Burraco Segnapunti">
+<meta property="og:title" content="Burraco Segnapunti">
+<meta property="og:description" content="L'app gratuita per segnare i punti a burraco, per Android e iPhone. Segnapunti e regole da stampare.">
+<meta property="og:url" content="https://paolo-cardoni.github.io/burraco/">
+<meta property="og:image" content="https://paolo-cardoni.github.io/burraco/icona-app.png">
+<meta property="og:image:width" content="1024">
+<meta property="og:image:height" content="1024">
+<meta property="og:image:alt" content="L'icona di Burraco Segnapunti">
+<meta property="og:locale" content="it_IT">
+<meta name="twitter:card" content="summary">
 <style>
   :root {
     --sfondo: #F5F1E8; --carta: #FFFFFF; --testo: #1A1A17; --tenue: #6B6B60;
-    --bordo: #E2DCCB; --verde: #0B6B3A; --verde-tinta: #E8F2EC; --verde-bordo: #B7D2C1; --oro: #C9A227;
+    --bordo: #E2DCCB; --verde: #0B6B3A; --verde-tinta: #E8F2EC; --verde-bordo: #B7D2C1; --oro: #86690C;
+    --pulsante: var(--verde);
   }
   @media (prefers-color-scheme: dark) {
     :root {
       --sfondo: #12140F; --carta: #1C1F18; --testo: #F0EDE3; --tenue: #9E9C90;
       --bordo: #2C3026; --verde: #2E9E63; --verde-tinta: #17251C; --verde-bordo: #3D5C49; --oro: #D9B84A;
+      --pulsante: #1F7F4C;
     }
   }
   * { box-sizing: border-box; }
@@ -41,7 +56,7 @@
   .riquadro { background: var(--carta); border: 1px solid var(--bordo); border-left: 4px solid var(--verde); padding: 1rem 1.2rem; margin: 1.5rem 0; }
   .riquadro > :last-child { margin-bottom: 0; }
   .scarica {
-    display: inline-block; padding: .7rem 1.3rem; background: var(--verde); color: #FFFFFF;
+    display: inline-block; padding: .7rem 1.3rem; background: var(--pulsante); color: #FFFFFF;
     font-weight: 700; text-decoration: none; border-radius: .5rem; font-size: .95rem; white-space: nowrap;
   }
   .scarica:hover, .scarica:focus { filter: brightness(1.08); }
@@ -111,7 +126,7 @@
 </ul>
 
 <h2>Segnapunti e regole da stampare</h2>
-<p>Sono disponibili gratuitamente il segnapunti cartacei del burraco, in formato A5 e A4, e un documento con le regole e i punteggi. Le regole del conteggio sono spiegate anche nella pagina <a href="come-si-contano-i-punti.html">Come si contano i punti del burraco</a>.</p>
+<p>Sono disponibili gratuitamente i segnapunti cartacei del burraco (formati A5 e A4) e un documento con le regole e i punteggi. Le regole del conteggio sono spiegate anche nella pagina <a href="come-si-contano-i-punti.html">Come si contano i punti del burraco</a>.</p>
 
 
 <div class="blocco-stampa">
@@ -135,11 +150,11 @@
 
   <div class="stampa-app">
     <p class="app-titolo">Prima di stampare</p>
-    <p>Burraco Segnapunti tiene il conto direttamente sul telefono: nessun foglio da stampare, nessuna somma da rifare, nessun punteggio smarrito. L'app è gratuita, senza pubblicità e senza registrazione, e funziona anche senza connessione internet.</p>
+    <p>Burraco Segnapunti tiene il conto direttamente sul telefono: nessun foglio da stampare, nessuna somma da rifare, nessun punteggio smarrito. L'app è gratuita, senza pubblicità e senza registrazione. Funziona anche senza connessione internet.</p>
     <p class="eco">Meno carta e meno inchiostro: una scelta più semplice e più leggera per l'ambiente.</p>
     <div class="pulsanti">
       <a class="scarica" href="https://play.google.com/store/apps/details?id=com.paolocardoni.burraco&referrer=utm_source%3Dsito%26utm_medium%3Dhome%26utm_campaign%3Dlancio">Scarica per Android</a>
-      <a class="scarica" href="https://apps.apple.com/app/apple-store/id6838921995?pt=129754726&amp;ct=sito-home&amp;mt=8">Scarica per iPhone</a>
+      <a class="scarica" href="https://apps.apple.com/it/app/apple-store/id6838921995?pt=129754726&amp;ct=sito-home&amp;mt=8">Scarica per iPhone</a>
     </div>
   </div>
 </div>
@@ -148,13 +163,13 @@
 <p>Il funzionamento dell'app è illustrato in una <a href="https://youtu.be/WqPttm-TMo0">guida completa in video</a>, schermata per schermata. La stessa guida è disponibile anche <a href="guida-rapida.pdf">in PDF</a>, da leggere o stampare.</p>
 
 <h2>I dati restano sul telefono</h2>
-<p>Nomi, punteggi e partite sono conservati esclusivamente sul dispositivo, e ne escono solo per scelta dell'utente: una copia di sicurezza, i risultati condivisi in una chat, una partita trasmessa agli altri giocatori. Nessuna pubblicità, nessun tracciamento. I dettagli sono nell'<a href="privacy.html">informativa sulla privacy</a>.</p>
+<p>Nomi, punteggi e partite sono conservati esclusivamente sul dispositivo e ne escono solo per scelta dell'utente: una copia di sicurezza, i risultati condivisi in una chat, una partita trasmessa agli altri giocatori. Nessuna pubblicità, nessun tracciamento. I dettagli sono nell'<a href="privacy.html">informativa sulla privacy</a>.</p>
 
 <h2>Versione Pro</h2>
 <p>Alcune funzioni fanno parte della versione Pro, che si attiva dentro l'app dalla voce «Versione Pro» del menu: con un <strong>abbonamento annuale</strong>, che comprende un periodo di prova gratuito, oppure con un <strong>acquisto valido per sempre</strong>. Il pagamento è gestito da Google Play o dall'App Store e i prezzi sono quelli indicati al momento dell'acquisto. <strong>Le funzioni gratuite restano gratuite.</strong></p>
 <ul>
-  <li>Trasferimento di una partita agli altri giocatori, tramite un codice da inquadrare.</li>
-  <li>Ripristino di una copia di sicurezza, per esempio dopo il cambio di telefono, ed esportazione delle partite per il foglio di calcolo.</li>
+  <li>Trasferimento di una partita agli altri giocatori, tramite un codice da inquadrare. Anche chi riceve deve avere la versione Pro.</li>
+  <li>Ripristino di una copia di sicurezza (per esempio dopo il cambio di telefono) ed esportazione delle partite per il foglio di calcolo.</li>
   <li>Statistiche approfondite: la scheda di ogni giocatore, la classifica per Victory Points, il rendimento delle coppie, i confronti diretti.</li>
 </ul>
 

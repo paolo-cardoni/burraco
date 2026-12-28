@@ -6,6 +6,8 @@
 <title>Scarica Burraco Segnapunti</title>
 <meta name="robots" content="noindex">
 <meta name="description" content="Burraco Segnapunti: l'app gratuita per segnare i punti a burraco, per Android e iPhone.">
+<link rel="icon" type="image/png" href="icona-app.png">
+<link rel="apple-touch-icon" href="icona-app.png">
 <!-- L'anteprima che WhatsApp, Telegram e Facebook mostrano sotto il link. -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Burraco Segnapunti">
@@ -23,7 +25,7 @@
   alla scheda giusta: App Store per iPhone e iPad, Play Store per Android.
   Da un computer mostra i due pulsanti.
 
-  Il link porta con sé da dove arriva, e la pagina lo passa allo store:
+  Il link porta con sé da dove arriva e la pagina lo passa allo store:
     scarica.html?s=<sorgente>&m=<mezzo>&c=<campagna>
   per esempio scarica.html?s=quaderno-amazon&m=qr
   (c si può omettere: vale «lancio», come nei link tracciati di Google).
@@ -31,15 +33,16 @@
   - Google riceve s, m e c come utm_source, utm_medium e utm_campaign.
   - Apple riceve «s-m» come nome della campagna (ct, al massimo 30 caratteri)
     insieme al numero dello sviluppatore (pt) letto in App Store Connect
-    il 1° dicembre 2026.
+    il 1° dicembre 2026. Il «/it/» nel link serve ai computer: senza, Apple
+    mostra la pagina americana.
 -->
 <style>
   :root {
     --sfondo: #F5F1E8; --carta: #FFFFFF; --testo: #1A1A17; --tenue: #6B6B60;
-    --bordo: #E2DCCB; --verde: #0B6B3A; --oro: #C9A227;
+    --bordo: #E2DCCB; --verde: #0B6B3A; --oro: #86690C; --pulsante: var(--verde);
   }
   @media (prefers-color-scheme: dark) {
-    :root { --sfondo: #12140F; --carta: #1C1F18; --testo: #F0EDE3; --tenue: #9E9C90; --bordo: #2C3026; --verde: #2E9E63; --oro: #D9B84A; }
+    :root { --sfondo: #12140F; --carta: #1C1F18; --testo: #F0EDE3; --tenue: #9E9C90; --bordo: #2C3026; --verde: #2E9E63; --oro: #D9B84A; --pulsante: #1F7F4C; }
   }
   * { box-sizing: border-box; }
   body {
@@ -53,7 +56,7 @@
   .tenue { color: var(--tenue); }
   .pulsanti { display: flex; flex-wrap: wrap; gap: .6rem; margin: 1.5rem 0; }
   .scarica {
-    display: inline-block; padding: .7rem 1.3rem; background: var(--verde); color: #FFFFFF;
+    display: inline-block; padding: .7rem 1.3rem; background: var(--pulsante); color: #FFFFFF;
     font-weight: 700; text-decoration: none; border-radius: .5rem; white-space: nowrap;
   }
   a { color: var(--verde); }
@@ -87,7 +90,7 @@
     var ref = 'utm_source=' + s + (m ? '&utm_medium=' + m : '') + '&utm_campaign=' + c;
     google += '&referrer=' + encodeURIComponent(ref);
     var ct = (m ? s + '-' + m : s).slice(0, 30);
-    apple = 'https://apps.apple.com/app/apple-store/id' + ID_APPLE + '?pt=' + PT_APPLE + '&ct=' + ct + '&mt=8';
+    apple = 'https://apps.apple.com/it/app/apple-store/id' + ID_APPLE + '?pt=' + PT_APPLE + '&ct=' + ct + '&mt=8';
   }
   document.getElementById('android').href = google;
   document.getElementById('iphone').href = apple;
